@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FECHAMENTOS POTENTES DO JOGO DO BICHO</title>
+    <style>
+        /* --- ESTILOS CSS (Visual Tema Homem-Aranha) --- */
+        body {
+            background-color: #04529C; /* Azul Homem-Aranha */
+            color: #ffffff;
+            font-family: 'Arial Black', Arial, sans-serif; /* Fonte mais grossa estilo HQ */
+            text-align: center;
+            margin: 0;
+            padding: 15px;
+        }
+
+        /* Título com contorno preto estilo Quadrinhos */
+        h1 {
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            color: #E23636; /* Vermelho */
+            text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+        }
+
+        /* --- TELA DE SENHA --- */
+        #tela-senha {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80vh;
+        }
+
+        .login-box {
+            background-color: #ffffff;
+            padding: 30px 20px;
+            border-radius: 10px;
+            border: 3px solid #000000; /* Borda HQ */
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.8); /* Sombra dura estilo HQ */
+            width: 100%;
+            max-width: 350px;
+            box-sizing: border-box;
+            color: #04529C;
+        }
+
+        .login-box h2 {
+            margin-top: 0;
+            font-size: 1.5em;
+            font-family: 'Arial Black', Arial, sans-serif;
+            color: #E23636;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid #04529C;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1em;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn-login {
+            background-color: #E23636;
+            color: white;
+            border: 2px solid #000;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.8);
+        }
+
+        .btn-login:hover { background-color: #c1272d; }
+
+        .btn-teste {
+            background-color: #333333;
+            color: white;
+            border: 2px solid #000;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 0.9em;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL --- */
+        #conteudo-principal {
+            display: none;
+        }
+
+        /* --- Menu de Abas --- */
+        .tab-menu {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 0 auto 15px auto;
+            width: 100%;
+            max-width: 360px;
+            flex-wrap: wrap; 
+        }
+
+        .tab-button {
+            flex: 1 1 45%; 
+            background-color: #ffffff;
+            color: #04529C;
+            border: 2px solid #000;
+            padding: 10px 2px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8em;
+            transition: 0.3s;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tab-button.active {
+            background-color: #E23636;
+            color: #ffffff;
+            border-color: #000;
+        }
+
+        /* --- LOCAL DO BOTÃO DE COMPRA --- */
+        #btn-comprar {
+            display: none; 
+            background-color: #FFD700; 
+            color: #000000;
+            padding: 15px 20px;
+            border-radius: 5px;
+            border: 2px solid #000;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            margin: 0 auto 20px auto; 
+            width: 100%;
+            max-width: 320px;
+            box-sizing: border-box;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.8);
+            animation: pulsar 2s infinite;
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- Caixas de Conteúdo --- */
+        .tab-content {
+            display: none;
+            justify-content: center;
+            animation: fadeEffect 0.5s;
+        }
+
+        .tab-content.active {
+            display: flex;
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .card {
+            background-color: #ffffff;
+            color: #333333;
+            border-radius: 10px;
+            border: 3px solid #000;
+            padding: 20px;
+            width: 100%;
+            max-width: 360px;
+            box-sizing: border-box;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.8);
+        }
+
+        .card h2 {
+            font-size: 1.4em;
+            color: #E23636;
+            margin-top: 0;
+            font-family: 'Arial Black', Arial, sans-serif;
+        }
+
+        .card p {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: #04529C;
+        }
+
+        .btn-gerar {
+            background-color: #E23636;
+            color: white;
+            border: 2px solid #000;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            width: 100%;
+            font-size: 1em;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.8);
+        }
+
+        .btn-gerar:hover { background-color: #c1272d; }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px auto 0 auto;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .btn-global {
+            flex: 1;
+            padding: 12px 10px;
+            font-size: 1em;
+            background-color: #ffffff;
+            color: #E23636;
+            border: 2px solid #E23636;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            font-family: 'Arial Black', Arial, sans-serif;
+        }
+
+        .resultado {
+            margin-top: 20px;
+            font-size: 0.95em;
+            text-align: left;
+            height: 200px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border: 2px solid #ccc;
+            line-height: 1.5;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="tela-senha">
+        <h1>Área Restrita</h1>
+        <div class="login-box">
+            <h2>Acesso ao Sistema</h2>
+            <input type="text" id="input-senha" placeholder="Digite a senha de acesso">
+            <button class="btn-login" onclick="verificarSenha()">ENTRAR</button>
+            <hr style="border: 1px solid #eee; margin: 20px 0;">
+            <button class="btn-teste" onclick="acessarTeste()">TESTE AQUI O SITE PARA AVALIAÇÃO</button>
+        </div>
+    </div>
+
+    <div id="conteudo-principal">
+        <h1>FECHAMENTOS POTENTES DO JOGO DO BICHO</h1>
+
+        <div class="tab-menu">
+            <button class="tab-button active" onclick="abrirAba(event, 'aba-milhar')">Milhar<br>Centena</button>
+            <button class="tab-button" onclick="abrirAba(event, 'aba-grupo')">Terno<br>de Grupo</button>
+            <button class="tab-button" onclick="abrirAba(event, 'aba-dezena')">Terno<br>de Dezena</button>
+            <button class="tab-button" onclick="abrirAba(event, 'aba-duque')">Duque<br>de Dezena</button>
+        </div>
+
+        <a href="https://mpago.la/1Qbs2uK" target="_blank" id="btn-comprar">ADQUIRA AQUI</a>
+
+        <div id="aba-milhar" class="tab-content active">
+            <div class="card">
+                <h2>Milhar e Centena</h2>
+                <p>De 0 a 9</p>
+                <button class="btn-gerar" onclick="gerarMilharCentena()">Gerar 20 Combinações</button>
+                <div id="res-milhar" class="resultado"></div>
+            </div>
+        </div>
+
+        <div id="aba-grupo" class="tab-content">
+            <div class="card">
+                <h2>Terno de Grupo</h2>
+                <p>De 01 a 25</p>
+                <button class="btn-gerar" onclick="gerarTernoGrupo()">Gerar 20 Combinações</button>
+                <div id="res-grupo" class="resultado"></div>
+            </div>
+        </div>
+
+        <div id="aba-dezena" class="tab-content">
+            <div class="card">
+                <h2>Terno de Dezena</h2>
+                <p>De 00 a 99</p>
+                <button class="btn-gerar" onclick="gerarTernoDezena()">Gerar 20 Combinações</button>
+                <div id="res-dezena" class="resultado"></div>
+            </div>
+        </div>
+
+        <div id="aba-duque" class="tab-content">
+            <div class="card">
+                <h2>Duque de Dezena</h2>
+                <p>De 00 a 99</p>
+                <button class="btn-gerar" onclick="gerarDuqueDezena()">Gerar 20 Combinações</button>
+                <div id="res-duque" class="resultado"></div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-global" onclick="compartilhar()">Compartilhar</button>
+            <button class="btn-global" onclick="limparTudo()">Limpar Tudo</button>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIN E TESTE ---
+        window.onload = function() {
+            let statusAcesso = localStorage.getItem("acesso_guinho");
+            if (statusAcesso === "liberado") {
+                liberarSite(false); 
+            }
+        };
+
+        function liberarSite(modoTeste) {
+            document.getElementById("tela-senha").style.display = "none";
+            document.getElementById("conteudo-principal").style.display = "block";
+
+            if (modoTeste === true) {
+                document.getElementById("btn-comprar").style.display = "block";
+            } else {
+                document.getElementById("btn-comprar").style.display = "none";
+            }
+        }
+
+        function verificarSenha() {
+            let senhaDigitada = document.getElementById("input-senha").value;
+            if (senhaDigitada.toUpperCase().trim() === "FECHAMENTOS POTENTES") {
+                localStorage.setItem("acesso_guinho", "liberado");
+                alert("Acesso autorizado! Bem-vindo.");
+                liberarSite(false);
+            } else {
+                alert("Senha incorreta! Tente novamente.");
+            }
+        }
+
+        function acessarTeste() {
+            let testesUsados = parseInt(localStorage.getItem("testes_guinho")) || 0;
+            if (testesUsados < 5) {
+                testesUsados++;
+                localStorage.setItem("testes_guinho", testesUsados);
+                alert(`Modo de Avaliação Liberado!\nVocê usou ${testesUsados} de 5 acessos de teste disponíveis no seu aparelho.`);
+                liberarSite(true);
+            } else {
+                alert("Seus 5 acessos de demonstração acabaram! Por favor, adquira ou insira a senha oficial para continuar usando o site.");
+            }
+        }
+
+        // --- SISTEMA DAS ABAS ---
+        function abrirAba(evento, nomeDaAba) {
+            let conteudos = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < conteudos.length; i++) {
+                conteudos[i].style.display = "none";
+            }
+            let botoes = document.getElementsByClassName("tab-button");
+            for (let i = 0; i < botoes.length; i++) {
+                botoes[i].className = botoes[i].className.replace(" active", "");
+            }
+            document.getElementById(nomeDaAba).style.display = "flex";
+            evento.currentTarget.className += " active";
+        }
+        
+        // --- FUNÇÕES DE MATEMÁTICA E LÓGICA ---
+        function formatarNumero(num) {
+            return num < 10 ? '0' + num : num.toString();
+        }
+
+        function sortear(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function gerarMilharCentena() {
+            let resultado = "";
+            for(let i = 0; i < 20; i++) {
+                let numero = sortear(0, 9999);
+                let milhar = numero.toString().padStart(4, '0'); 
+                resultado += "Combinação " + (i+1) + ": " + milhar + "<br>";
+            }
+            document.getElementById("res-milhar").innerHTML = resultado;
+        }
+
+        function gerarTernoGrupo() {
+            let resultado = "";
+            for(let i = 0; i < 20; i++) {
+                let terno = [];
+                while(terno.length < 3) {
+                    let num = sortear(1, 25);
+                    let formatado = formatarNumero(num);
+                    if(!terno.includes(formatado)) {
+                        terno.push(formatado);
+                    }
+                }
+                resultado += "Terno " + (i+1) + ": " + terno.join(" - ") + "<br>";
+            }
+            document.getElementById("res-grupo").innerHTML = resultado;
+        }
+
+        function gerarTernoDezena() {
+            let resultado = "";
+            for(let i = 0; i < 20; i++) {
+                let terno = [];
+                while(terno.length < 3) {
+                    let num = sortear(0, 99);
+                    let formatado = formatarNumero(num);
+                    if(!terno.includes(formatado)) {
+                        terno.push(formatado);
+                    }
+                }
+                resultado += "Terno " + (i+1) + ": " + terno.join(" - ") + "<br>";
+            }
+            document.getElementById("res-dezena").innerHTML = resultado;
+        }
+
+        function gerarDuqueDezena() {
+            let resultado = "";
+            for(let i = 0; i < 20; i++) {
+                let duque = [];
+                while(duque.length < 2) {
+                    let num = sortear(0, 99);
+                    let formatado = formatarNumero(num);
+                    if(!duque.includes(formatado)) {
+                        duque.push(formatado);
+                    }
+                }
+                resultado += "Duque " + (i+1) + ": " + duque.join(" - ") + "<br>";
+            }
+            document.getElementById("res-duque").innerHTML = resultado;
+        }
+
+        function limparTudo() {
+            document.getElementById("res-milhar").innerHTML = "";
+            document.getElementById("res-grupo").innerHTML = "";
+            document.getElementById("res-dezena").innerHTML = "";
+            document.getElementById("res-duque").innerHTML = "";
+        }
+
+        // --- SISTEMA DE COMPARTILHAMENTO ---
+        function pegarTextoLimpo(idElemento) {
+            let html = document.getElementById(idElemento).innerHTML;
+            return html.replace(/<br\s*[\/]?>/gi, "\n").trim();
+        }
+
+        function compartilhar() {
+            let textoMilhar = pegarTextoLimpo("res-milhar");
+            let textoGrupo = pegarTextoLimpo("res-grupo");
+            let textoDezena = pegarTextoLimpo("res-dezena");
+            let textoDuque = pegarTextoLimpo("res-duque"); 
+
+            // TÍTULO ATUALIZADO AQUI TAMBÉM
+            let textoFinal = "🔥 FECHAMENTOS POTENTES DO JOGO DO BICHO 🔥\n\n";
+            if(textoMilhar) textoFinal += "MILHAR E CENTENA:\n" + textoMilhar + "\n\n";
+            if(textoGrupo)  textoFinal += "TERNO DE GRUPO:\n" + textoGrupo + "\n\n";
+            if(textoDezena) textoFinal += "TERNO DE DEZENA:\n" + textoDezena + "\n\n";
+            if(textoDuque)  textoFinal += "DUQUE DE DEZENA:\n" + textoDuque + "\n\n";
+
+            if(!textoMilhar && !textoGrupo && !textoDezena && !textoDuque) {
+                alert("Nenhuma combinação gerada para compartilhar!");
+                return;
+            }
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Fechamentos Potentes',
+                    text: textoFinal
+                }).catch(console.error);
+            } else {
+                navigator.clipboard.writeText(textoFinal).then(() => {
+                    alert("Resultados copiados para a área de transferência!");
+                });
+            }
+        }
+
+        // --- PROTEÇÃO DO CÓDIGO FONTE ---
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123) { return false; } 
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) { return false; } 
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) { return false; } 
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) { return false; } 
+            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) { return false; } 
+        }
+    </script>
+</body>
+</html>
